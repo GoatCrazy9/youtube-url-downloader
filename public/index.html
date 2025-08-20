@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube Downloader</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>YouTube Downloader</h1>
+
+  <input type="text" id="url" placeholder="Pega aquí el enlace de YouTube">
+  <button onclick="getInfo()">Obtener Info</button>
+
+  <div id="preview" class="hidden">
+    <h2 id="videoTitle"></h2>
+    <img id="thumbnail" alt="Thumbnail" width="320"><br>
+
+    <label for="format">Formato:</label>
+    <select id="format">
+      <option value="mp4">MP4 (Video)</option>
+      <option value="mp3">MP3 (Audio)</option>
+    </select>
+
+    <label for="quality">Calidad:</label>
+    <select id="quality"></select>
+
+    <br><br>
+    <button onclick="downloadVideo()">Descargar</button>
+  </div>
+
+  <p id="status"></p>
+
+  <script src="app.js"></script>
+</body>
+</html>

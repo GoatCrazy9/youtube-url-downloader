@@ -1,0 +1,14 @@
+{
+  "name": "youtube-url-downloader",
+  "version": "1.0.0",
+  "description": "Descargar videos de YouTube con Node.js y youtube-dl-exec",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "youtube-dl-exec": "^3.0.24"
+  }
+}
