@@ -1,57 +1,74 @@
+// Global variable where the video information will be stored once retrieved
 let videoInfo = null;
 
+/**
+ * 📌 Function: getInfo()
+ * Fetches video information from the backend (Node.js).
+ * - Validates that the user has entered a YouTube link.
+ * - Calls the /info route on the server with the video URL.
+ * - Displays video title and thumbnail in the UI.
+ */
 async function getInfo() {
   const url = document.getElementById("url").value;
+
+  // If no URL is entered, show alert and stop execution
   if (!url) {
-    alert("Por favor ingresa un enlace de YouTube");
+    alert("Please enter a YouTube link");
     return;
   }
 
-  document.getElementById("status").innerText = "Obteniendo información...";
+  // Show status message
+  document.getElementById("status").innerText = "Fetching video information...";
 
   try {
+    // Make request to the server (/info route)
     const res = await fetch(`/info?url=${encodeURIComponent(url)}`);
-    if (!res.ok) throw new Error("Error al obtener información");
 
+    // If the response is invalid, throw an error
+    if (!res.ok) throw new Error("Failed to fetch video information");
+
+    // Convert response to JSON and save it to videoInfo
     videoInfo = await res.json();
 
+    // Update UI with video information
     document.getElementById("videoTitle").innerText = videoInfo.title;
     document.getElementById("thumbnail").src = videoInfo.thumbnail;
 
-    const qualitySelect = document.getElementById("quality");
-    qualitySelect.innerHTML = "";
-
-    // llenar calidades disponibles (solo video)
-    videoInfo.formats
-      .filter(f => f.ext === "mp4" && f.height) // solo videos mp4
-      .sort((a, b) => b.height - a.height)      // ordenar por calidad
-      .forEach(f => {
-        const option = document.createElement("option");
-        option.value = f.format_id;
-        option.textContent = `${f.height}p`;
-        qualitySelect.appendChild(option);
-      });
-
+    // Show preview section
     document.getElementById("preview").classList.remove("hidden");
+
+    // Clear status message
     document.getElementById("status").innerText = "";
   } catch (err) {
+    // If an error occurs, log it and display message in UI
     console.error(err);
-    document.getElementById("status").innerText = "❌ Error al obtener la información del video";
+    document.getElementById("status").innerText = "Error fetching video information";
   }
 }
 
+/**
+ * 📌 Function: downloadVideo()
+ * Starts the video download from the backend.
+ * - Verifies that video info has been retrieved.
+ * - Builds the download URL with parameters.
+ * - Redirects the browser to the /download route to trigger the download.
+ */
 function downloadVideo() {
+  // Validate that video info has already been fetched
   if (!videoInfo) {
-    alert("Primero debes obtener la información del video.");
+    alert("You must first fetch the video information.");
     return;
   }
 
+  // Get values from UI
   const url = document.getElementById("url").value;
   const format = document.getElementById("format").value;
-  const quality = document.getElementById("quality").value;
   const title = videoInfo.title;
 
-  document.getElementById("status").innerText = "Descargando...";
+  // Show status message
+  document.getElementById("status").innerText = "Downloading...";
 
-  window.location.href = `/download?url=${encodeURIComponent(url)}&format=${format}&quality=${quality}&title=${encodeURIComponent(title)}`;
+  // Redirect to backend with necessary parameters
+  // This triggers the download in the browser
+  window.location.href = `/download?url=${encodeURIComponent(url)}&format=${format}&title=${encodeURIComponent(title)}`;
 }

@@ -1,35 +1,89 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Responsive configuration for mobile devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
   <title>YouTube Downloader</title>
-  <link rel="stylesheet" href="style.css">
+
+  <!-- Import TailwindCSS from CDN for quick styling classes -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Import Poppins font from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
-<body>
-  <h1>YouTube Downloader</h1>
 
-  <input type="text" id="url" placeholder="Pega aquí el enlace de YouTube">
-  <button onclick="getInfo()">Obtener Info</button>
+<body class="bg-[#FAF9F6] font-[Poppins]">
+  <!-- Main container that centers all content both vertically and horizontally -->
+  <div class="flex items-center justify-center min-h-screen">
 
-  <div id="preview" class="hidden">
-    <h2 id="videoTitle"></h2>
-    <img id="thumbnail" alt="Thumbnail" width="320"><br>
+    <!-- Main card with background, rounded borders and padding -->
+    <section class="bg-[#D8B892] rounded-[30px] text-center p-6">
 
-    <label for="format">Formato:</label>
-    <select id="format">
-      <option value="mp4">MP4 (Video)</option>
-      <option value="mp3">MP3 (Audio)</option>
-    </select>
+      <!-- Main titles -->
+      <h1 class="text-4xl font-bold mb-2">YouTube</h1>
+      <h1 class="text-4xl font-semibold mb-7">Downloader</h1>
 
-    <label for="quality">Calidad:</label>
-    <select id="quality"></select>
+      <!-- Input field where the user pastes the YouTube URL -->
+      <input 
+        class="p-2 w-[320px] rounded-[10px]" 
+        type="text" 
+        id="url" 
+        placeholder="Paste the YouTube link here"
+      >
 
-    <br><br>
-    <button onclick="downloadVideo()">Descargar</button>
+      <!-- Button to fetch video information (title, thumbnail, etc.) -->
+      <br><br>
+      <button 
+        class="bg-[#6D4C41] text-white p-2 rounded-[30px]" 
+        onclick="getInfo()"
+      >
+        Get Info
+      </button>
+
+      <br><br>
+
+      <!-- Hidden container that will be displayed once the video info is retrieved -->
+      <div id="preview" class="hidden flex flex-col items-center">
+        
+        <!-- Video title will be dynamically loaded here -->
+        <h2 class="mb-4" id="videoTitle"></h2>
+
+        <!-- Video thumbnail will be dynamically loaded here -->
+        <img 
+          class="rounded-[30px]" 
+          id="thumbnail" 
+          alt="Thumbnail" 
+          width="350"
+        >
+        <br>
+
+        <!-- Format selector (mp4 or mp3) -->
+        <label for="format">Format:</label>
+        <select 
+          class="p-2 rounded-[10px] mb-7" 
+          id="format"
+        >
+          <option value="mp4">MP4 (Video)</option>
+          <option value="mp3">MP3 (Audio)</option>
+        </select>    
+
+        <!-- Button to start downloading -->
+        <button 
+          class="bg-[#6D4C41] text-white p-2 rounded-[30px]" 
+          onclick="downloadVideo()"
+        >
+          Download
+        </button>
+      </div>
+
+      <!-- Status messages will be shown here (e.g., "Downloading...") -->
+      <p id="status"></p>
+    </section>
   </div>
 
-  <p id="status"></p>
-
+  <!-- Import the script that handles logic (server requests) -->
   <script src="app.js"></script>
 </body>
 </html>
