@@ -54,7 +54,7 @@ It allows you to fetch video information (title, thumbnail, available formats) a
 ## 📂 Project Structure
 
 ```
-youtube-downloader/
+youtube-url-downloader/
 │── node_modules/        # Node.js dependencies
 │── public/              # Frontend files (HTML, CSS, JS)
 │── package.json         # Project configuration
