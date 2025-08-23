@@ -6,7 +6,7 @@ It allows you to fetch video information (title, thumbnail, available formats) a
 ## 🚀 Features
 ✔️ Fetch video information from YouTube (title, thumbnail, formats).  
 ✔️ Download as **video (MP4)** or **audio (MP3)**.  
-✔️ Simple interface with **HTML, CSS, and JavaScript**.  
+✔️ Simple interface with **HTML, TailwinCCS, and JavaScript**.  
 ✔️ Backend powered by **Node.js + Express**.  
 ✔️ Handles temporary downloads and automatically removes files.  
 
