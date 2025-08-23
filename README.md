@@ -86,4 +86,5 @@ The author is **not responsible for any misuse** of this tool.
 If you have questions, suggestions, or feedback, feel free to reach out:
 
 Email: mauriciourquiza0@gmail.com
+
 Telegram: @Hadi151101
