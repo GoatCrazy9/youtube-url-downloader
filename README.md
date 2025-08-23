@@ -15,7 +15,7 @@ It allows you to fetch video information (title, thumbnail, available formats) a
 1. Clone this repository:
    
    ```bash
-   git clone https://github.com/yourusername/youtube-downloader.git
+   git clone https://github.com/GoatCrazy9/youtube-url-downloader
    cd youtube-downloader
    
 2. Install dependencies:
